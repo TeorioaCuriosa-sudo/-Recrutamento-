@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recrutamento | Grupo TeoriaCuriosa</title>
+  <meta name="description" content="Vem fazer parte do Grupo TeoriaCuriosa. Consulta as vagas em aberto em crédito e seguros e candidata-te online.">
+  <meta name="theme-color" content="#20282D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recrutamento | Grupo TeoriaCuriosa">
+  <meta property="og:description" content="Consulta as vagas em aberto no Grupo TeoriaCuriosa e candidata-te online.">
+  <meta property="og:locale" content="pt_PT">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <noscript><style>.vaga__panel{grid-template-rows:1fr}</style></noscript>
+
+  <!-- ============================================================
+       CONFIGURAÇÃO — o único sítio que precisas de editar no HTML
+       ============================================================ -->
+  <script>
+    window.RECRUTAMENTO_CONFIG = {
+      // Cola aqui o URL da "Aplicação Web" do Google Apps Script (termina em /exec).
+      // Enquanto estiver por preencher, o formulário funciona em MODO DE DEMONSTRAÇÃO (não envia nada).
+      SCRIPT_URL: "COLE_AQUI_O_URL_DO_APPS_SCRIPT",
+      // Página da Política de Privacidade (Recrutamento) — confirma que este endereço está correto/publicado.
+      PRIVACY_URL: "https://www.teoriacuriosa.pt/politica-privacidade-recrutamento",
+      // Muda a versão sempre que alterares o texto dos consentimentos (fica registada em cada candidatura).
+      CONSENT_VERSION: "2026-12-v1",
+      MAX_CV_MB: 5
+    };
+  </script>
+</head>
+<body>
+
+  <!-- ========================= TOPO / HERO ========================= -->
+  <header class="hero" id="topo">
+    <svg class="hero__arcs" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="400" cy="0" r="330" stroke="#C8891E" stroke-opacity=".10" stroke-width="26"/>
+      <circle cx="400" cy="0" r="250" stroke="#C8891E" stroke-opacity=".18" stroke-width="26"/>
+      <circle cx="400" cy="0" r="170" stroke="#C8891E" stroke-opacity=".32" stroke-width="26"/>
+    </svg>
+    <div class="container hero__bar">
+      <a class="brand" href="#topo" aria-label="Grupo TeoriaCuriosa — início">
+        <img src="assets/logo-horizontal-branco.png" width="600" height="98" alt="Grupo TeoriaCuriosa">
+      </a>
+      <nav class="hero__nav" aria-label="Principal">
+        <a href="#vagas">Vagas</a>
+        <a class="btn btn--ghost" href="#candidatura">Candidatura</a>
+      </nav>
+    </div>
+
+    <div class="container hero__body">
+      <div class="hero__text">
+        <p class="eyebrow">Recrutamento</p>
+        <h1>Vem fazer parte do <span>Grupo TeoriaCuriosa</span></h1>
+        <!-- ▼▼▼ TEXTO INICIAL — espaço reservado: substitui por o texto final (manter curto, 2–3 linhas) ▼▼▼ -->
+        <p class="hero__lead">Há mais de 10 anos que reunimos crédito, seguros, viagens e imobiliário num só lugar. Estamos a reforçar a equipa: descobre as vagas em aberto e candidata-te.</p>
+        <!-- ▲▲▲ FIM DO TEXTO INICIAL ▲▲▲ -->
+        <div class="hero__cta">
+          <a class="btn btn--gold btn--lg" href="#vagas">Ver vagas em aberto <span class="btn__arrow" aria-hidden="true">↓</span></a>
+          <span class="hero__count">4 vagas abertas</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================= VAGAS ========================= -->
+    <section class="vagas" id="vagas" aria-labelledby="vagas-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark">Oportunidades</p>
+          <h2 id="vagas-title">Vagas em aberto</h2>
+          <p>Clica numa vaga para ver o descritivo completo e candidatar-te.</p>
+        </div>
+
+        <div class="vagas__list">
+
+        <article class="vaga" id="diretor-loja-seguros">
+          <h3 class="vaga__head">
+            <button class="vaga__toggle" type="button" id="btn-diretor-loja-seguros" aria-expanded="false" aria-controls="painel-diretor-loja-seguros">
+              <span class="vaga__title">Diretor de Loja – Seguros</span>
+              <span class="vaga__tags"><span>Porto</span><span>Tempo Integral</span><span>Regime Presencial</span></span>
+              <span class="vaga__chev" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 14 9" fill="none" aria-hidden="true"><path d="M1 1.5 7 7.5l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </h3>
+          <div class="vaga__panel" id="painel-diretor-loja-seguros" role="region" aria-labelledby="btn-diretor-loja-seguros">
+            <div class="vaga__panelInner">
+              <div class="vaga__content">
+                <p class="vaga__about">O Grupo TeoriaCuriosa é uma empresa com mais de 10 anos de experiência no mercado, especializado em soluções financeiras. Reunimos, num só lugar, diferentes áreas de atuação — crédito, seguros, viagens e imobiliário — com o objetivo de oferecer soluções ajustadas às necessidades de cada cliente.</p>
+                <p>Estamos a reforçar a nossa equipa e procuramos um(a) Diretor(a) de Loja para a área de Seguros, no Porto, para assumir um papel central na liderança e desenvolvimento da operação.</p><p>Será responsável pela gestão e desempenho global da loja, assegurando a liderança e acompanhamento da equipa de consultores, o desenvolvimento da carteira de clientes e a gestão da relação com as seguradoras parceiras. Terá também um papel ativo na definição e concretização de objetivos comerciais e na dinamização do negócio.</p>
+                <div class="vaga__cols">
+                  <section aria-label="Responsabilidades"><h4>Responsabilidades</h4><ul class="list"><li>Gerir a operação diária da loja e garantir o cumprimento dos objetivos comerciais definidos</li><li>Liderar, motivar e acompanhar a equipa de consultores, com definição de metas e feedback regular</li><li>Acompanhar e desenvolver a carteira de clientes, com foco na retenção, na renovação e na venda cruzada</li><li>Prospetar novos clientes e parcerias locais para aumentar a angariação</li><li>Assegurar a qualidade do aconselhamento e o cumprimento das normas legais e regulamentares da atividade seguradora</li><li>Gerir a relação com as seguradoras e negociar condições sempre que aplicável</li><li>Acompanhar indicadores de desempenho da loja e reportar à direção</li><li>Participar na formação e na integração de novos colaboradores</li></ul></section>
+                  <section aria-label="O que procuramos"><h4>O que procuramos</h4><ul class="list"><li>Experiência comprovada em seguros e em gestão ou coordenação de equipas comerciais</li><li>Formação e certificação para a mediação de seguros, ou disponibilidade para a obter</li><li>Forte orientação para resultados e capacidade de liderança</li><li>Excelente comunicação, negociação e relacionamento com o cliente</li><li>Boa organização e domínio de ferramentas informáticas (Office e plataformas de gestão)</li><li>Carta de condução (valorizada)</li><li>Formação superior em Gestão, Economia ou áreas afins (valorizada)</li></ul></section>
+                </div>
+                <section class="vaga__offer" aria-label="O que oferecemos"><h4>O que oferecemos</h4><ul class="list"><li>Salário base + comissões</li><li>Integração numa rede com várias marcas e áreas de negócio</li><li>Formação contínua</li><li>Autonomia na gestão da loja</li></ul></section>
+                <p class="vaga__close">Se te identificas com este desafio e procuras uma oportunidade para assumir um papel de responsabilidade, queremos conhecer-te!<span>Envia-nos a tua candidatura e vem fazer parte do Grupo TeoriaCuriosa.</span></p>
+                <a class="btn btn--gold" href="#candidatura" data-vaga="diretor-loja-seguros">Candidatar-me a esta vaga <span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vaga" id="consultor-seguros">
+          <h3 class="vaga__head">
+            <button class="vaga__toggle" type="button" id="btn-consultor-seguros" aria-expanded="false" aria-controls="painel-consultor-seguros">
+              <span class="vaga__title">Consultor de Seguros</span>
+              <span class="vaga__tags"><span>Portugal</span><span>Tempo Integral</span><span>Regime Presencial</span></span>
+              <span class="vaga__chev" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 14 9" fill="none" aria-hidden="true"><path d="M1 1.5 7 7.5l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </h3>
+          <div class="vaga__panel" id="painel-consultor-seguros" role="region" aria-labelledby="btn-consultor-seguros">
+            <div class="vaga__panelInner">
+              <div class="vaga__content">
+                <p class="vaga__about">O Grupo TeoriaCuriosa é uma empresa com mais de 10 anos de experiência no mercado, especializado em soluções financeiras. Reunimos, num só lugar, diferentes áreas de atuação — crédito, seguros, viagens e imobiliário — com o objetivo de oferecer soluções ajustadas às necessidades de cada cliente.</p>
+                <p>Estamos a reforçar a nossa equipa e procuramos um(a) Consultor(a) de Seguros, a nível nacional, para integrar a nossa rede e aconselhar particulares e empresas na identificação das soluções de seguros mais adequadas às suas necessidades.</p>
+                <div class="vaga__cols">
+                  <section aria-label="Responsabilidades"><h4>Responsabilidades</h4><ul class="list"><li>Identificar as necessidades de cada cliente e propor soluções de seguros adequadas (automóvel, vida, saúde, habitação, empresas, entre outros)</li><li>Elaborar simulações, propostas e comparações de coberturas e preços</li><li>Angariar novos clientes através de contactos, recomendações e redes locais</li><li>Acompanhar a carteira de clientes, com gestão de renovações e venda cruzada</li><li>Dar apoio ao cliente na subscrição, nas alterações de apólice e em caso de sinistro</li><li>Cumprir os procedimentos internos e as obrigações legais da mediação de seguros</li><li>Atingir os objetivos comerciais definidos</li></ul></section>
+                  <section aria-label="O que procuramos"><h4>O que procuramos</h4><ul class="list"><li>Experiência em seguros, banca, vendas ou atendimento ao cliente (valorizada, mas não obrigatória)</li><li>Formação e certificação para a mediação de seguros, ou disponibilidade para a obter</li><li>Capacidade de comunicação, empatia e orientação para o cliente</li><li>Facilidade em criar redes de contactos (networking) e autonomia na gestão do tempo</li><li>Ambição, proatividade e atitude comercial</li><li>Conhecimentos de informática na ótica do utilizador</li></ul></section>
+                </div>
+                <section class="vaga__offer" aria-label="O que oferecemos"><h4>O que oferecemos</h4><ul class="list"><li>Remuneração baseada em comissões</li><li>Formação inicial e acompanhamento por uma equipa experiente</li><li>Integração numa marca com presença nacional</li><li>Flexibilidade na gestão do seu tempo</li></ul></section>
+                <p class="vaga__close">Se tens gosto pela área dos seguros, facilidade no relacionamento com clientes e ambição para crescer profissionalmente, queremos conhecer-te!<span>Envia-nos a tua candidatura e vem fazer parte do Grupo TeoriaCuriosa.</span></p>
+                <a class="btn btn--gold" href="#candidatura" data-vaga="consultor-seguros">Candidatar-me a esta vaga <span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vaga" id="gestor-credito">
+          <h3 class="vaga__head">
+            <button class="vaga__toggle" type="button" id="btn-gestor-credito" aria-expanded="false" aria-controls="painel-gestor-credito">
+              <span class="vaga__title">Gestor(a) de Crédito</span>
+              <span class="vaga__tags"><span>Portugal</span><span>Tempo Integral</span><span>Regime Presencial</span></span>
+              <span class="vaga__chev" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 14 9" fill="none" aria-hidden="true"><path d="M1 1.5 7 7.5l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </h3>
+          <div class="vaga__panel" id="painel-gestor-credito" role="region" aria-labelledby="btn-gestor-credito">
+            <div class="vaga__panelInner">
+              <div class="vaga__content">
+                <p class="vaga__about">O Grupo TeoriaCuriosa é uma empresa com mais de 10 anos de experiência no mercado, especializado em soluções financeiras. Reunimos, num só lugar, diferentes áreas de atuação — crédito, seguros, viagens e imobiliário — com o objetivo de oferecer soluções ajustadas às necessidades de cada cliente.</p>
+                <p>Estamos a reforçar a nossa equipa e procuramos um(a) Gestor(a) de Crédito, a nível nacional, para integrar a nossa rede e acompanhar os clientes na procura das melhores soluções de financiamento, ao longo de todo o processo de crédito.</p>
+                <div class="vaga__cols">
+                  <section aria-label="Responsabilidades"><h4>Responsabilidades</h4><ul class="list"><li>Atender e aconselhar clientes em processos de crédito habitação, crédito pessoal, crédito automóvel e transferência de crédito</li><li>Analisar o perfil financeiro do cliente e identificar a solução mais adequada junto das instituições parceiras</li><li>Recolher, validar e organizar a documentação dos processos</li><li>Acompanhar cada processo junto das instituições financeiras até à conclusão</li><li>Angariar novos clientes e parceiros</li><li>Garantir o cumprimento das normas legais e do dever de informação ao cliente</li><li>Cumprir os objetivos comerciais definidos</li></ul></section>
+                  <section aria-label="O que procuramos"><h4>O que procuramos</h4><ul class="list"><li>Experiência em crédito, banca, seguros, imobiliário ou vendas (valorizada)</li><li>Formação certificada em intermediação de crédito, ou disponibilidade para a obter</li><li>Excelente capacidade de comunicação e empatia</li><li>Facilidade em criar redes de contactos e atitude comercial</li><li>Rigor, sentido de responsabilidade e ética profissional</li><li>Carta de condução (valorizada)</li></ul></section>
+                </div>
+                <section class="vaga__offer" aria-label="O que oferecemos"><h4>O que oferecemos</h4><ul class="list"><li>Remuneração baseada em comissões</li><li>Formação inicial e acompanhamento por uma equipa experiente</li><li>Integração numa marca com presença nacional</li><li>Flexibilidade na gestão do seu tempo</li></ul></section>
+                <p class="vaga__close">Se tens interesse pela área financeira, gosto pelo contacto com o cliente e ambição para encontrar as melhores soluções de financiamento, queremos conhecer-te!<span>Envia-nos a tua candidatura e vem fazer parte do Grupo TeoriaCuriosa.</span></p>
+                <a class="btn btn--gold" href="#candidatura" data-vaga="gestor-credito">Candidatar-me a esta vaga <span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vaga" id="diretor-comercial-credito">
+          <h3 class="vaga__head">
+            <button class="vaga__toggle" type="button" id="btn-diretor-comercial-credito" aria-expanded="false" aria-controls="painel-diretor-comercial-credito">
+              <span class="vaga__title">Diretor(a) Comercial – Crédito</span>
+              <span class="vaga__tags"><span>Porto</span><span>Tempo Integral</span><span>Regime Presencial</span></span>
+              <span class="vaga__chev" aria-hidden="true"><svg width="16" height="10" viewBox="0 0 14 9" fill="none" aria-hidden="true"><path d="M1 1.5 7 7.5l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+          </h3>
+          <div class="vaga__panel" id="painel-diretor-comercial-credito" role="region" aria-labelledby="btn-diretor-comercial-credito">
+            <div class="vaga__panelInner">
+              <div class="vaga__content">
+                <p class="vaga__about">O Grupo TeoriaCuriosa é uma empresa com mais de 10 anos de experiência no mercado, especializado em soluções financeiras. Reunimos, num só lugar, diferentes áreas de atuação — crédito, seguros, viagens e imobiliário — com o objetivo de oferecer soluções ajustadas às necessidades de cada cliente.</p>
+                <p>Estamos a reforçar a nossa equipa e procuramos um(a) Diretor(a) Comercial para a área de Crédito, no Porto, para assumir um papel central na liderança e desenvolvimento da operação.</p><p>Será responsável pela definição e implementação da estratégia comercial da área de crédito, assegurando o crescimento do negócio e o cumprimento dos objetivos definidos. Terá a seu cargo a liderança, coordenação e desenvolvimento das equipas de gestores de crédito, bem como a gestão e dinamização das parcerias com as entidades bancárias.</p>
+                <div class="vaga__cols">
+                  <section aria-label="Responsabilidades"><h4>Responsabilidades</h4><ul class="list"><li>Definir e executar o plano comercial da área de crédito, com objetivos e metas</li><li>Liderar, formar e acompanhar as equipas de gestores de crédito</li><li>Desenvolver e gerir parcerias com instituições financeiras e outros parceiros</li><li>Acompanhar a performance de cada equipa e de cada loja, com análise de indicadores e reporte regular à direção</li><li>Participar no recrutamento e na integração de novos gestores de crédito</li><li>Garantir o cumprimento das normas legais e regulamentares da intermediação de crédito</li><li>Realizar deslocações para acompanhar clientes, equipas e parceiros</li><li>Colaborar com o marketing na definição de campanhas e ações comerciais</li></ul></section>
+                  <section aria-label="O que procuramos"><h4>O que procuramos</h4><ul class="list"><li>Experiência comprovada em direção ou coordenação comercial, de preferência em crédito ou banca</li><li>Conhecimento dos produtos de crédito (habitação, pessoal e automóvel) e do enquadramento regulamentar</li><li>Formação certificada em intermediação de crédito</li><li>Capacidade de liderança, motivação de equipas e orientação para resultados</li><li>Boa capacidade de negociação e de gestão de parcerias</li><li>Disponibilidade para deslocações e carta de condução</li><li>Formação superior em Gestão, Economia, Finanças ou áreas similares (valorizada)</li></ul></section>
+                </div>
+                <section class="vaga__offer" aria-label="O que oferecemos"><h4>O que oferecemos</h4><ul class="list"><li>Remuneração baseada em comissões, com plano de integração a ser definido pelas partes</li><li>Integração numa rede com várias marcas e áreas de negócio</li><li>Formação contínua</li><li>Responsabilidade e autonomia na gestão da área</li></ul></section>
+                <p class="vaga__close">Se tens experiência na área do crédito, capacidade de liderança e visão estratégica para impulsionar resultados e desenvolver equipas comerciais, queremos conhecer-te!<span>Envia-nos a tua candidatura e vem fazer parte do Grupo TeoriaCuriosa.</span></p>
+                <a class="btn btn--gold" href="#candidatura" data-vaga="diretor-comercial-credito">Candidatar-me a esta vaga <span class="btn__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CANDIDATURA ========================= -->
+    <section class="candidatura" id="candidatura" aria-labelledby="cand-title">
+      <div class="container--narrow">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark">Candidatura</p>
+          <h2 id="cand-title">Candidata-te</h2>
+          <p>Preenche os teus dados e anexa o teu CV. Os campos marcados com <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
+        </div>
+
+        <div class="card">
+          <form id="form" novalidate autocomplete="on">
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="vaga">Vaga <span class="req" aria-hidden="true">*</span></label>
+                <select id="vaga" name="vaga" required aria-describedby="vaga-err">
+                  <option value="">Seleciona a vaga</option>
+            <option value="diretor-loja-seguros">Diretor de Loja – Seguros</option>
+            <option value="consultor-seguros">Consultor de Seguros</option>
+            <option value="gestor-credito">Gestor(a) de Crédito</option>
+            <option value="diretor-comercial-credito">Diretor(a) Comercial – Crédito</option>
+                </select>
+                <p class="field__error" id="vaga-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="nome">Primeiro nome <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome" autocomplete="given-name" required maxlength="60" aria-describedby="nome-err">
+                <p class="field__error" id="nome-err"></p>
+              </div>
+              <div class="field">
+                <label for="apelido">Último nome <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="apelido" name="apelido" autocomplete="family-name" required maxlength="60" aria-describedby="apelido-err">
+                <p class="field__error" id="apelido-err"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nome@exemplo.pt" aria-describedby="email-err">
+                <p class="field__error" id="email-err"></p>
+              </div>
+              <div class="field">
+                <label for="contacto">Contacto telefónico <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="contacto" name="contacto" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="+351 912 345 678" aria-describedby="contacto-err">
+                <p class="field__error" id="contacto-err"></p>
+              </div>
+
+              <div class="field field--full">
+                <span class="label" id="cv-label">Currículo (CV) <span class="req" aria-hidden="true">*</span></span>
+                <div class="drop" id="drop">
+                  <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="cv-label" aria-describedby="cv-hint cv-err">
+                  <div class="drop__empty">
+                    <span class="drop__icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                    </span>
+                    <span class="drop__title">Arrasta o ficheiro para aqui ou <u>escolhe no teu dispositivo</u></span>
+                    <span class="drop__meta" id="cv-hint">PDF, DOC ou DOCX · máximo 5 MB</span>
+                  </div>
+                  <div class="drop__file" hidden>
+                    <span class="drop__fileicon" aria-hidden="true">PDF</span>
+                    <span>
+                      <span class="drop__filename"></span><br>
+                      <span class="drop__filesize"></span>
+                    </span>
+                    <button type="button" class="drop__remove">Remover</button>
+                  </div>
+                </div>
+                <p class="field__error" id="cv-err"></p>
+              </div>
+
+              <div class="field field--full consents">
+                <div class="check">
+                  <input type="checkbox" id="c-politica" name="politica" required aria-describedby="politica-err">
+                  <label for="c-politica">Li e aceito a <a href="https://www.teoriacuriosa.pt/politica-privacidade-recrutamento" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o tratamento dos meus dados pessoais, incluindo o CV, para efeitos de avaliação da minha candidatura. <span class="req" aria-hidden="true">*</span></label>
+                  <p class="field__error" id="politica-err"></p>
+                </div>
+                <div class="check">
+                  <input type="checkbox" id="c-futuros" name="futuros">
+                  <label for="c-futuros">Autorizo o Grupo TeoriaCuriosa a conservar os meus dados e a contactar-me no futuro sobre outras oportunidades de emprego. Posso retirar este consentimento a qualquer momento.</label>
+                </div>
+              </div>
+
+              <div class="hp" aria-hidden="true">
+                <label for="website">Não preencher</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--gold btn--lg" type="submit" id="submit">
+                <span class="spinner" hidden aria-hidden="true"></span>
+                <span class="btn__label">Enviar candidatura</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-note">O consentimento para contactos futuros é opcional e não afeta a avaliação desta candidatura.</p>
+            </div>
+            <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
+          </form>
+
+          <div class="success" id="success" hidden tabindex="-1" role="status">
+            <div class="success__icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </div>
+            <h3>Candidatura enviada!</h3>
+            <p>Recebemos a tua candidatura para <strong id="success-vaga"></strong>. Obrigado pelo interesse em fazer parte do Grupo TeoriaCuriosa.</p>
+            <p class="success__demo" id="success-demo" hidden><strong>Modo de demonstração:</strong> o URL do Google Apps Script ainda não está configurado, por isso nada foi enviado nem guardado.</p>
+            <button type="button" class="btn btn--outline" id="another">Candidatar-me a outra vaga</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================= RODAPÉ ========================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo-vertical-claro.png" width="420" height="191" alt="Grupo TeoriaCuriosa" loading="lazy">
+        <p>Crédito, seguros, viagens e imobiliário num só lugar.</p>
+      </div>
+      <div class="footer__social">
+        <p class="footer__title">Segue-nos</p>
+        <ul class="social">
+            <li><a href="https://www.linkedin.com/company/grupo-teoria-curiosa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/rede-linkedin.png" width="132" height="147" alt="" loading="lazy"></a></li>
+            <li><a href="https://www.tiktok.com/@grupoteoriacuriosa" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="assets/rede-tiktok.png" width="132" height="147" alt="" loading="lazy"></a></li>
+            <li><a href="https://www.facebook.com/grupoteoriacuriosa" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/rede-facebook.png" width="132" height="147" alt="" loading="lazy"></a></li>
+            <li><a href="https://www.instagram.com/grupoteoriacuriosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/rede-instagram.png" width="132" height="147" alt="" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© <span id="ano">2026</span> Grupo TeoriaCuriosa. Todos os direitos reservados.</p>
+      <a href="https://www.teoriacuriosa.pt/politica-privacidade-recrutamento" target="_blank" rel="noopener noreferrer">Política de Privacidade — Recrutamento</a>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
