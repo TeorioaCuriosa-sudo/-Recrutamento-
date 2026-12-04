@@ -20,6 +20,7 @@ const CONFIG = {
 
   TIMEZONE: 'Europe/Lisbon',
   SENDER_NAME: 'Grupo TeoriaCuriosa',
+  SENDER_EMAIL: 'geral@teoriacuriosa.pt', // endereço que aparece como remetente. Tem de estar configurado em "Enviar como" no Gmail da conta que corre o script; se não estiver, o email sai da conta do script
   PRIVACY_EMAIL: 'geral@teoriacuriosa.pt', // contacto da Política de Privacidade: recebe as respostas e os pedidos de retirada de consentimento
 
   CONFIRM_TO_CANDIDATE: true,    // envia ao candidato um email a confirmar a receção e os consentimentos dados
@@ -55,7 +56,7 @@ const SHEET_HEADERS = [
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(25000)) return json_({ ok: false, error: 'O sistema está ocupado. Tenta novamente dentro de instantes.' });
+  if (!lock.tryLock(25000)) return json_({ ok: false, error: 'O sistema está ocupado. Tente novamente dentro de instantes.' });
   try {
     const raw = e && e.postData && e.postData.contents;
     if (!raw) throw new UserError('Pedido vazio.');
@@ -66,7 +67,7 @@ function doPost(e) {
   } catch (err) {
     if (err instanceof UserError) return json_({ ok: false, error: err.message });
     console.error(err && err.stack ? err.stack : err);
-    return json_({ ok: false, error: 'Ocorreu um erro ao guardar a candidatura. Tenta novamente mais tarde.' });
+    return json_({ ok: false, error: 'Ocorreu um erro ao guardar a candidatura. Tente novamente mais tarde.' });
   } finally {
     lock.releaseLock();
   }
@@ -130,18 +131,18 @@ function processar_(data) {
 
 function validar_(d) {
   const vagaId = String(d.vaga || '');
-  if (!CONFIG.VAGAS[vagaId]) throw new UserError('Vaga inválida. Atualiza a página e tenta novamente.');
+  if (!CONFIG.VAGAS[vagaId]) throw new UserError('Vaga inválida. Atualize a página e tente novamente.');
 
   const nome = limpo_(d.primeiroNome, 60);
   const apelido = limpo_(d.ultimoNome, 60);
-  if (nome.length < 2 || apelido.length < 2) throw new UserError('Indica o primeiro e o último nome.');
+  if (nome.length < 2 || apelido.length < 2) throw new UserError('Indique o primeiro e o último nome.');
 
   const email = limpo_(d.email, 120).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Indica um email válido.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Indique um email válido.');
 
   const contacto = limpo_(d.contacto, 24);
   const nDigitos = contacto.replace(/\D/g, '').length;
-  if (!/^[+()\d\s.-]+$/.test(contacto) || nDigitos < 9 || nDigitos > 15) throw new UserError('Indica um contacto telefónico válido.');
+  if (!/^[+()\d\s.-]+$/.test(contacto) || nDigitos < 9 || nDigitos > 15) throw new UserError('Indique um contacto telefónico válido.');
 
   const cons = d.consentimentos || {};
   if (cons.politicaPrivacidade !== true) throw new UserError('É necessário aceitar a Política de Privacidade para submeter a candidatura.');
@@ -149,10 +150,10 @@ function validar_(d) {
   const cv = d.cv || {};
   const cvNome = String(cv.nome || '');
   const cvExt = (cvNome.split('.').pop() || '').toLowerCase();
-  if (!EXT_MIME[cvExt]) throw new UserError('Formato do CV não suportado. Usa PDF, DOC ou DOCX.');
-  if (!cv.base64 || typeof cv.base64 !== 'string') throw new UserError('Anexa o teu CV.');
+  if (!EXT_MIME[cvExt]) throw new UserError('Formato do CV não suportado. Use PDF, DOC ou DOCX.');
+  if (!cv.base64 || typeof cv.base64 !== 'string') throw new UserError('Anexe o seu CV.');
   let cvBytes;
-  try { cvBytes = Utilities.base64Decode(cv.base64); } catch (_) { throw new UserError('Não foi possível ler o CV. Tenta novamente.'); }
+  try { cvBytes = Utilities.base64Decode(cv.base64); } catch (_) { throw new UserError('Não foi possível ler o CV. Tente novamente.'); }
   if (!cvBytes.length) throw new UserError('O ficheiro do CV está vazio.');
   if (cvBytes.length > CONFIG.MAX_CV_BYTES) throw new UserError('O CV excede o tamanho máximo permitido.');
 
@@ -240,28 +241,61 @@ function linha_(k, v) {
     '</td><td style="padding:5px 8px;border-bottom:1px solid #eee"><b>' + esc_(v) + '</b></td></tr>';
 }
 
+/* Envia o email a partir de SENDER_EMAIL (alias "Enviar como" do Gmail). Se o alias não existir, usa o remetente normal da conta. */
+function aliasDisponivel_() {
+  if (!CONFIG.SENDER_EMAIL) return false;
+  try {
+    return GmailApp.getAliases().some(function (a) { return a.toLowerCase() === CONFIG.SENDER_EMAIL.toLowerCase(); });
+  } catch (err) {
+    console.error('Aliases: ' + err);
+    return false;
+  }
+}
+
+function htmlParaTexto_(html) {
+  return String(html || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|tr|div)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function enviar_(m) {
+  if (aliasDisponivel_()) {
+    const opts = { from: CONFIG.SENDER_EMAIL, name: m.name, htmlBody: m.htmlBody };
+    if (m.replyTo) opts.replyTo = m.replyTo;
+    GmailApp.sendEmail(m.to, m.subject, htmlParaTexto_(m.htmlBody), opts);
+  } else {
+    console.warn('Alias ' + CONFIG.SENDER_EMAIL + ' não configurado em "Enviar como": o email sai da conta do script.');
+    MailApp.sendEmail(m);
+  }
+}
+
 function enviarEmails_(id, c, pastaUrl) {
   const vaga = CONFIG.VAGAS[c.vagaId];
   if (CONFIG.CONFIRM_TO_CANDIDATE) {
-    MailApp.sendEmail({
+    enviar_({
       to: c.email,
       name: CONFIG.SENDER_NAME,
       replyTo: CONFIG.PRIVACY_EMAIL,
-      subject: 'Recebemos a tua candidatura — ' + vaga,
+      subject: 'Candidatura submetida com sucesso — ' + vaga,
       htmlBody:
         '<div style="font-family:Arial,Helvetica,sans-serif;color:#20282D;line-height:1.6;max-width:560px">' +
         '<p>Olá ' + esc_(c.nome) + ',</p>' +
-        '<p>Recebemos a tua candidatura à vaga <b>' + esc_(vaga) + '</b>. Obrigado pelo interesse em fazer parte do Grupo TeoriaCuriosa.</p>' +
+        '<p style="font-size:18px"><b>Candidatura submetida com sucesso!</b></p>' +
+        '<p>Recebemos a sua candidatura para a posição de <b>' + esc_(vaga) + '</b> e agradecemos o seu interesse em fazer parte da nossa equipa.</p>' +
+        '<p>Caso o seu perfil seja selecionado, entraremos em contacto consigo. Caso não seja selecionado, manteremos o seu CV na nossa base de dados para futuras oportunidades de emprego.</p>' +
         '<p>Registámos os seguintes consentimentos:<br>' +
         '• Política de Privacidade: <b>aceite</b><br>' +
         '• Contactos futuros sobre outras oportunidades: <b>' + (c.consentFuturos ? 'autorizado' : 'não autorizado') + '</b></p>' +
-        '<p>Podes retirar qualquer consentimento a qualquer momento, escrevendo para <a href="mailto:' + CONFIG.PRIVACY_EMAIL + '">' + CONFIG.PRIVACY_EMAIL + '</a>.</p>' +
+        '<p>Pode retirar qualquer consentimento a qualquer momento, escrevendo para <a href="mailto:' + CONFIG.PRIVACY_EMAIL + '">' + CONFIG.PRIVACY_EMAIL + '</a>.</p>' +
         '<p style="color:#777;font-size:12px">Referência: ' + esc_(id) + '</p>' +
         '<p>Grupo TeoriaCuriosa</p></div>',
     });
   }
   if (CONFIG.NOTIFY_EMAIL) {
-    MailApp.sendEmail({
+    enviar_({
       to: CONFIG.NOTIFY_EMAIL,
       name: CONFIG.SENDER_NAME,
       subject: 'Nova candidatura — ' + vaga + ' — ' + c.nome + ' ' + c.apelido,
@@ -301,6 +335,9 @@ function setup() {
   const sheet = getSheet_(root);
   console.log('Pasta principal: ' + root.getUrl());
   console.log('Folha de registo: ' + sheet.getParent().getUrl());
+  console.log(aliasDisponivel_()
+    ? 'Remetente dos emails: ' + CONFIG.SENDER_EMAIL + ' (ok)'
+    : 'ATENÇÃO: ' + CONFIG.SENDER_EMAIL + ' não está em "Enviar como" no Gmail desta conta. Os emails vão sair de ' + Session.getEffectiveUser().getEmail() + '.');
 }
 
 /** Simula uma candidatura completa (com CV de teste) para confirmares que tudo funciona, sem usar o site. */

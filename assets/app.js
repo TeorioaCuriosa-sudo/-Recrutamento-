@@ -115,24 +115,24 @@
   const digits = (s) => s.replace(/\D/g, '');
 
   const rules = {
-    vaga: () => (f.vaga.value ? '' : 'Seleciona a vaga a que te queres candidatar.'),
-    nome: () => (f.nome.value.trim().length >= 2 ? '' : 'Indica o teu primeiro nome.'),
-    apelido: () => (f.apelido.value.trim().length >= 2 ? '' : 'Indica o teu último nome.'),
-    email: () => (EMAIL_RE.test(f.email.value.trim()) ? '' : 'Indica um email válido (ex.: nome@dominio.pt).'),
+    vaga: () => (f.vaga.value ? '' : 'Selecione a vaga a que se quer candidatar.'),
+    nome: () => (f.nome.value.trim().length >= 2 ? '' : 'Indique o seu primeiro nome.'),
+    apelido: () => (f.apelido.value.trim().length >= 2 ? '' : 'Indique o seu último nome.'),
+    email: () => (EMAIL_RE.test(f.email.value.trim()) ? '' : 'Indique um email válido (ex.: nome@dominio.pt).'),
     contacto: () => {
       const v = f.contacto.value.trim();
       const n = digits(v).length;
-      return /^[+()\d\s.-]+$/.test(v) && n >= 9 && n <= 15 ? '' : 'Indica um contacto telefónico válido (mínimo 9 dígitos).';
+      return /^[+()\d\s.-]+$/.test(v) && n >= 9 && n <= 15 ? '' : 'Indique um contacto telefónico válido (mínimo 9 dígitos).';
     },
     cv: () => {
       const file = f.cv.files[0];
-      if (!file) return 'Anexa o teu CV (PDF, DOC ou DOCX).';
-      if (!ALLOWED_EXT.includes(extOf(file.name))) return 'Formato não suportado. Usa PDF, DOC ou DOCX.';
+      if (!file) return 'Anexe o seu CV (PDF, DOC ou DOCX).';
+      if (!ALLOWED_EXT.includes(extOf(file.name))) return 'Formato não suportado. Use PDF, DOC ou DOCX.';
       if (file.size === 0) return 'O ficheiro está vazio.';
       if (file.size > MAX_BYTES) return `O ficheiro tem ${fmtSize(file.size)}. O limite é ${CFG.MAX_CV_MB} MB.`;
       return '';
     },
-    politica: () => (f.politica.checked ? '' : 'Para submeteres a candidatura, tens de aceitar a Política de Privacidade.'),
+    politica: () => (f.politica.checked ? '' : 'Para submeter a candidatura, tem de aceitar a Política de Privacidade.'),
   };
 
   function setError(key, msg) {
@@ -256,7 +256,7 @@
     const order = ['vaga', 'nome', 'apelido', 'email', 'contacto', 'cv', 'politica'];
     const invalid = order.filter((k) => !validateField(k));
     if (invalid.length) {
-      showStatus('Verifica os campos assinalados antes de enviar.');
+      showStatus('Verifique os campos assinalados antes de enviar.');
       const first = f[invalid[0]];
       first.focus();
       return;
@@ -270,14 +270,14 @@
       if (res && res.ok) {
         showSuccess(res);
       } else {
-        showStatus((res && res.error) || 'Não foi possível enviar a candidatura. Tenta novamente dentro de instantes.');
+        showStatus((res && res.error) || 'Não foi possível enviar a candidatura. Tente novamente dentro de instantes.');
       }
     } catch (err) {
       console.error('[Recrutamento]', err);
       showStatus(
         err && err.name === 'AbortError'
-          ? 'O envio demorou demasiado tempo. Verifica a ligação e tenta novamente.'
-          : 'Não foi possível enviar a candidatura. Verifica a ligação à internet e tenta novamente.'
+          ? 'O envio demorou demasiado tempo. Verifique a ligação e tente novamente.'
+          : 'Não foi possível enviar a candidatura. Verifique a ligação à internet e tente novamente.'
       );
     } finally {
       setBusy(false);
