@@ -2,7 +2,7 @@
  * Grupo TeoriaCuriosa — Recrutamento
  * Backend em Google Apps Script (Aplicação Web) que recebe as candidaturas da landing page e:
  *   1. guarda o CV numa pasta do Google Drive, organizada por vaga e por candidato;
- *   2. guarda um comprovativo de consentimento (PDF) junto do CV;
+ *   2. guarda uma cópia do formulário preenchido, com os consentimentos dados (PDF), junto do CV;
  *   3. regista a candidatura numa folha de cálculo ("Candidaturas") com os consentimentos;
  *   4. (opcional) envia email de confirmação ao candidato e/ou aviso interno.
  *
@@ -48,7 +48,7 @@ const SHEET_HEADERS = [
   'Consentimento: política de privacidade', 'Consentimento: contactos futuros', 'Versão dos textos',
   'Texto aceite: política de privacidade', 'Texto: contactos futuros',
   'utm_source', 'utm_medium', 'utm_campaign', 'Página',
-  'Ficheiro do CV', 'Link do CV', 'Link da pasta', 'Link do comprovativo (PDF)',
+  'Ficheiro do CV', 'Link do CV', 'Link da pasta', 'Link do formulário (PDF)',
 ];
 
 /* =====================  PONTOS DE ENTRADA (web app)  ===================== */
@@ -104,10 +104,10 @@ function processar_(data) {
   const cvBlob = Utilities.newBlob(c.cvBytes, EXT_MIME[c.cvExt], safeName_('CV - ' + c.nome + ' ' + c.apelido + '.' + c.cvExt));
   const cvFile = folder.createFile(cvBlob);
 
-  // 6) Comprovativo de consentimento em PDF
+  // 6) Cópia do formulário (dados + consentimentos) em PDF
   const dataHora = Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
   const pdfBlob = Utilities.newBlob(comprovativoHtml_(id, dataHora, c), 'text/html', 'comprovativo.html')
-    .getAs(MimeType.PDF).setName(safeName_('Consentimento - ' + c.nome + ' ' + c.apelido + '.pdf'));
+    .getAs(MimeType.PDF).setName(safeName_('Formulário - ' + c.nome + ' ' + c.apelido + '.pdf'));
   const pdfFile = folder.createFile(pdfBlob);
 
   // 7) Registo na folha de cálculo
@@ -220,7 +220,7 @@ function comprovativoHtml_(id, dataHora, c) {
   return '<html><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,sans-serif;color:#20282D;font-size:12px;line-height:1.5;padding:12px">' +
     '<div style="border-bottom:3px solid #C8891E;padding-bottom:10px;margin-bottom:18px">' +
     '<div style="font-size:11px;letter-spacing:2px;color:#8A5C0B">GRUPO TEORIACURIOSA</div>' +
-    '<div style="font-size:20px;font-weight:bold">Comprovativo de consentimento — Candidatura</div></div>' +
+    '<div style="font-size:20px;font-weight:bold">Formulário de candidatura e consentimentos</div></div>' +
     '<table style="border-collapse:collapse;width:100%;margin-bottom:18px">' +
     linha_('Referência', id) + linha_('Data e hora', dataHora + ' (' + CONFIG.TIMEZONE + ')') +
     linha_('Vaga', CONFIG.VAGAS[c.vagaId]) + linha_('Candidato', c.nome + ' ' + c.apelido) +
