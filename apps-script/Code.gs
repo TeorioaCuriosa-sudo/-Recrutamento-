@@ -20,7 +20,6 @@ const CONFIG = {
 
   TIMEZONE: 'Europe/Lisbon',
   SENDER_NAME: 'Grupo TeoriaCuriosa',
-  SENDER_EMAIL: 'geral@teoriacuriosa.pt', // endereço que aparece como remetente. Tem de estar configurado em "Enviar como" no Gmail da conta que corre o script; se não estiver, o email sai da conta do script
   PRIVACY_EMAIL: 'geral@teoriacuriosa.pt', // contacto da Política de Privacidade: recebe as respostas e os pedidos de retirada de consentimento
 
   CONFIRM_TO_CANDIDATE: true,    // envia ao candidato um email a confirmar a receção e os consentimentos dados
@@ -241,41 +240,10 @@ function linha_(k, v) {
     '</td><td style="padding:5px 8px;border-bottom:1px solid #eee"><b>' + esc_(v) + '</b></td></tr>';
 }
 
-/* Envia o email a partir de SENDER_EMAIL (alias "Enviar como" do Gmail). Se o alias não existir, usa o remetente normal da conta. */
-function aliasDisponivel_() {
-  if (!CONFIG.SENDER_EMAIL) return false;
-  try {
-    return GmailApp.getAliases().some(function (a) { return a.toLowerCase() === CONFIG.SENDER_EMAIL.toLowerCase(); });
-  } catch (err) {
-    console.error('Aliases: ' + err);
-    return false;
-  }
-}
-
-function htmlParaTexto_(html) {
-  return String(html || '')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|tr|div)>/gi, '\n\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
-    .replace(/\n{3,}/g, '\n\n').trim();
-}
-
-function enviar_(m) {
-  if (aliasDisponivel_()) {
-    const opts = { from: CONFIG.SENDER_EMAIL, name: m.name, htmlBody: m.htmlBody };
-    if (m.replyTo) opts.replyTo = m.replyTo;
-    GmailApp.sendEmail(m.to, m.subject, htmlParaTexto_(m.htmlBody), opts);
-  } else {
-    console.warn('Alias ' + CONFIG.SENDER_EMAIL + ' não configurado em "Enviar como": o email sai da conta do script.');
-    MailApp.sendEmail(m);
-  }
-}
-
 function enviarEmails_(id, c, pastaUrl) {
   const vaga = CONFIG.VAGAS[c.vagaId];
   if (CONFIG.CONFIRM_TO_CANDIDATE) {
-    enviar_({
+    MailApp.sendEmail({
       to: c.email,
       name: CONFIG.SENDER_NAME,
       replyTo: CONFIG.PRIVACY_EMAIL,
@@ -295,7 +263,7 @@ function enviarEmails_(id, c, pastaUrl) {
     });
   }
   if (CONFIG.NOTIFY_EMAIL) {
-    enviar_({
+    MailApp.sendEmail({
       to: CONFIG.NOTIFY_EMAIL,
       name: CONFIG.SENDER_NAME,
       subject: 'Nova candidatura — ' + vaga + ' — ' + c.nome + ' ' + c.apelido,
@@ -335,9 +303,6 @@ function setup() {
   const sheet = getSheet_(root);
   console.log('Pasta principal: ' + root.getUrl());
   console.log('Folha de registo: ' + sheet.getParent().getUrl());
-  console.log(aliasDisponivel_()
-    ? 'Remetente dos emails: ' + CONFIG.SENDER_EMAIL + ' (ok)'
-    : 'ATENÇÃO: ' + CONFIG.SENDER_EMAIL + ' não está em "Enviar como" no Gmail desta conta. Os emails vão sair de ' + Session.getEffectiveUser().getEmail() + '.');
 }
 
 /** Simula uma candidatura completa (com CV de teste) para confirmares que tudo funciona, sem usar o site. */
