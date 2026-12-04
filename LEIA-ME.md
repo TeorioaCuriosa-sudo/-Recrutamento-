@@ -7,7 +7,8 @@ Cada candidatura guarda o CV e o comprovativo de consentimento no Google Drive, 
 
 | Ficheiro | Para quê |
 |---|---|
-| `index.html` | A página. Tem um bloco **CONFIGURAÇÃO** no `<head>` (URL do script, link da política de privacidade). |
+| `index.html` | A página. Tem um bloco **CONFIGURAÇÃO** no `<head>` (URL do script, versão dos consentimentos). |
+| `politica-privacidade-recrutamento.html` | Cópia da Política de Privacidade — Recrutamento (a que está no Webflow), para ficar junto desta página. |
 | `assets/` | Estilos, JavaScript, logótipos, ícones das redes sociais e fontes (Poppins + DM Sans, alojadas localmente). |
 | `apps-script/Code.gs` | O sistema automatizado que guarda CVs e consentimentos no Drive. |
 
@@ -48,11 +49,11 @@ Se partilhares a pasta com outras pessoas, partilha **só a pasta** (nunca o pro
 
 ## 3. Antes de publicar — confirma estes pontos
 
-- **TikTok:** o site da Teoria não mostra o TikTok, por isso o link `https://www.tiktok.com/@grupoteoriacuriosa` é uma suposição. Corrige-o em `index.html` (rodapé) se for outro.
-- **Política de Privacidade:** o link aponta para `https://www.teoriacuriosa.pt/politica-privacidade-recrutamento`. Confirma que esta página existe publicada; se o endereço for outro, altera `PRIVACY_URL` no bloco CONFIGURAÇÃO (e os dois `href` da política no `index.html`).
-- **Textos dos consentimentos:** estão em `index.html` (secção do formulário). Convém serem validados por quem trata da proteção de dados. Se os alterares, muda também `CONSENT_VERSION` — a versão fica registada em cada candidatura.
+- **Política de Privacidade:** é uma **cópia** da página do Webflow (texto idêntico), guardada em `politica-privacidade-recrutamento.html`, e é para aí que apontam o consentimento e o rodapé. Se a política mudar no Webflow, atualiza também este ficheiro.
+- **A política em si:** não indica um prazo concreto de conservação ("período aplicável"). Convém definir esse prazo (também para quem aceita contactos futuros) antes de entrar no ar.
+- **Textos dos consentimentos:** estão em `index.html` (secção do formulário). Convém serem validados por quem trata da proteção de dados. Se os alterares, muda também `CONSENT_VERSION` — a versão fica registada em cada candidatura. O pedido de retirada do consentimento aponta para `geral@teoriacuriosa.pt`, o contacto indicado na política.
 - **Texto inicial:** o parágrafo do topo é um texto provisório, entre comentários `TEXTO INICIAL`, para substituíres.
-- **Retenção:** define quanto tempo guardam os CVs (e apaga os de quem não deu consentimento para contactos futuros) de acordo com a Política de Privacidade.
+- **Retenção:** depois de definido o prazo, apaga os CVs expirados (e os de quem não deu consentimento para contactos futuros). Usa a folha "Candidaturas" para os identificar.
 
 ## 4. Publicar a página
 

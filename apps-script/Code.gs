@@ -20,6 +20,7 @@ const CONFIG = {
 
   TIMEZONE: 'Europe/Lisbon',
   SENDER_NAME: 'Grupo TeoriaCuriosa',
+  PRIVACY_EMAIL: 'geral@teoriacuriosa.pt', // contacto da Política de Privacidade: recebe as respostas e os pedidos de retirada de consentimento
 
   CONFIRM_TO_CANDIDATE: true,    // envia ao candidato um email a confirmar a receção e os consentimentos dados
   NOTIFY_EMAIL: '',              // opcional: email interno a avisar a cada nova candidatura (vazio = desligado)
@@ -245,6 +246,7 @@ function enviarEmails_(id, c, pastaUrl) {
     MailApp.sendEmail({
       to: c.email,
       name: CONFIG.SENDER_NAME,
+      replyTo: CONFIG.PRIVACY_EMAIL,
       subject: 'Recebemos a tua candidatura — ' + vaga,
       htmlBody:
         '<div style="font-family:Arial,Helvetica,sans-serif;color:#20282D;line-height:1.6;max-width:560px">' +
@@ -253,7 +255,7 @@ function enviarEmails_(id, c, pastaUrl) {
         '<p>Registámos os seguintes consentimentos:<br>' +
         '• Política de Privacidade: <b>aceite</b><br>' +
         '• Contactos futuros sobre outras oportunidades: <b>' + (c.consentFuturos ? 'autorizado' : 'não autorizado') + '</b></p>' +
-        '<p>Podes retirar qualquer consentimento a qualquer momento, respondendo a este email.</p>' +
+        '<p>Podes retirar qualquer consentimento a qualquer momento, escrevendo para <a href="mailto:' + CONFIG.PRIVACY_EMAIL + '">' + CONFIG.PRIVACY_EMAIL + '</a>.</p>' +
         '<p style="color:#777;font-size:12px">Referência: ' + esc_(id) + '</p>' +
         '<p>Grupo TeoriaCuriosa</p></div>',
     });

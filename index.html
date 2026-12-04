@@ -24,10 +24,10 @@
       // Cola aqui o URL da "Aplicação Web" do Google Apps Script (termina em /exec).
       // Enquanto estiver por preencher, o formulário funciona em MODO DE DEMONSTRAÇÃO (não envia nada).
       SCRIPT_URL: "COLE_AQUI_O_URL_DO_APPS_SCRIPT",
-      // Página da Política de Privacidade (Recrutamento) — confirma que este endereço está correto/publicado.
-      PRIVACY_URL: "https://www.teoriacuriosa.pt/politica-privacidade-recrutamento",
+      // Página da Política de Privacidade (Recrutamento) — é uma cópia que vive junto desta página.
+      PRIVACY_URL: "politica-privacidade-recrutamento.html",
       // Muda a versão sempre que alterares o texto dos consentimentos (fica registada em cada candidatura).
-      CONSENT_VERSION: "2026-12-v1",
+      CONSENT_VERSION: "2026-12-v2",
       MAX_CV_MB: 5
     };
   </script>
@@ -253,12 +253,12 @@
               <div class="field field--full consents">
                 <div class="check">
                   <input type="checkbox" id="c-politica" name="politica" required aria-describedby="politica-err">
-                  <label for="c-politica">Li e aceito a <a href="https://www.teoriacuriosa.pt/politica-privacidade-recrutamento" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o tratamento dos meus dados pessoais, incluindo o CV, para efeitos de avaliação da minha candidatura. <span class="req" aria-hidden="true">*</span></label>
+                  <label for="c-politica">Li e aceito a <a href="politica-privacidade-recrutamento.html" target="_blank" rel="noopener noreferrer">Política de Privacidade de Recrutamento</a> e autorizo o tratamento dos meus dados pessoais, incluindo o CV, para efeitos de avaliação da minha candidatura. <span class="req" aria-hidden="true">*</span></label>
                   <p class="field__error" id="politica-err"></p>
                 </div>
                 <div class="check">
                   <input type="checkbox" id="c-futuros" name="futuros">
-                  <label for="c-futuros">Autorizo o Grupo TeoriaCuriosa a conservar os meus dados e a contactar-me no futuro sobre outras oportunidades de emprego. Posso retirar este consentimento a qualquer momento.</label>
+                  <label for="c-futuros">Autorizo o Grupo TeoriaCuriosa a conservar os meus dados e a contactar-me no futuro sobre outras oportunidades de emprego. Posso retirar este consentimento a qualquer momento, através de geral@teoriacuriosa.pt.</label>
                 </div>
               </div>
 
@@ -303,18 +303,19 @@
       <div class="footer__social">
         <p class="footer__title">Segue-nos</p>
         <ul class="social">
-            <li><a href="https://www.linkedin.com/company/grupo-teoria-curiosa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/rede-linkedin.png" width="132" height="147" alt="" loading="lazy"></a></li>
+            <li><a href="https://www.linkedin.com/company/grupo-teoria-curiosa/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/rede-linkedin.png" width="132" height="147" alt="" loading="lazy"></a></li>
             <li><a href="https://www.tiktok.com/@grupoteoriacuriosa" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="assets/rede-tiktok.png" width="132" height="147" alt="" loading="lazy"></a></li>
-            <li><a href="https://www.facebook.com/grupoteoriacuriosa" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/rede-facebook.png" width="132" height="147" alt="" loading="lazy"></a></li>
+            <li><a href="https://www.facebook.com/grupoteoriacuriosa/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/rede-facebook.png" width="132" height="147" alt="" loading="lazy"></a></li>
             <li><a href="https://www.instagram.com/grupoteoriacuriosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/rede-instagram.png" width="132" height="147" alt="" loading="lazy"></a></li>
         </ul>
       </div>
     </div>
     <div class="container footer__legal">
       <p>© <span id="ano">2026</span> Grupo TeoriaCuriosa. Todos os direitos reservados.</p>
-      <a href="https://www.teoriacuriosa.pt/politica-privacidade-recrutamento" target="_blank" rel="noopener noreferrer">Política de Privacidade — Recrutamento</a>
+      <a href="politica-privacidade-recrutamento.html" target="_blank" rel="noopener noreferrer">Política de Privacidade — Recrutamento</a>
     </div>
   </footer>
+
 
   <script src="assets/app.js"></script>
 </body>
